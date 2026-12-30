@@ -1,6 +1,6 @@
 /* Timssan — service worker : app hors ligne + notifications */
-const V = 'tm-v1';
-const SHELL = ['/', '/manifest.webmanifest'];
+const V = 'tm-v2';
+const SHELL = ['/'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== V).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', (e) => {
 });
 self.addEventListener('push', (e) => {
   let d = {}; try { d = e.data.json(); } catch { d = { title: 'Timssan', body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Timssan', { body: d.body || '', icon: 'https://club.timssan.com/icon-180.png', badge: 'https://club.timssan.com/icon-180.png', image: d.image, data: { url: d.url || '/' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Timssan', { body: d.body || '', icon: '/icon-t-180.png', badge: '/icon-t-180.png', image: d.image, data: { url: d.url || '/' } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
