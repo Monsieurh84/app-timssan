@@ -19,7 +19,7 @@ http.createServer(async (req, res) => {
     const body = await readFile(path.join(dir, f));
     res.writeHead(200, {
       'content-type': types[path.extname(f)] || 'application/octet-stream',
-      'cache-control': f === 'sw.js' || f === 'index.html' ? 'no-cache' : 'public, max-age=3600',
+      'cache-control': f === 'sw.js' || f === 'index.html' || f === 'manifest.webmanifest' ? 'no-cache' : 'public, max-age=3600',
       'x-content-type-options': 'nosniff',
       'referrer-policy': 'strict-origin-when-cross-origin',
       ...(f === 'sw.js' ? { 'service-worker-allowed': '/' } : {}),
